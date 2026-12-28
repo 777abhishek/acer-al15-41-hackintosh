@@ -1,0 +1,37 @@
+# Generated EFI contains machine-specific SMBIOS values and bundled binaries.
+/build/
+/NewPatch/
+/OC-working/
+/Resource/
+
+# Local firmware dumps and hardware inventory may contain device identifiers.
+/hardware/ACPI-Dump/
+/hardware/Kexts/
+/hardware/smbios.plist
+/docs/Hardware-Report.txt
+/docs/Drivers.csv
+/kexts.txt
+
+# Local build tools and incomplete private build inputs.
+/scripts/build_efi.py
+/scripts/ocvalidate.exe
+
+# OpenCore and other third-party binary bundles are fetched from their authors.
+*.kext/
+*.efi
+*.aml
+*.zip
+*.7z
+*.dmg
+*.iso
+*.exe
+
+# OS/editor/build output.
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+*.swp
+*.bak
