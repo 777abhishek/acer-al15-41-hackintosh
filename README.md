@@ -59,7 +59,7 @@ The known-good EFI has been reported working for day-to-day use, with the limita
 
 ## What is and is not published
 
-The generated EFI, config.plist, kext/driver binaries, SMBIOS data, raw ACPI dumps, and Windows hardware inventory are intentionally excluded. They contain machine-specific identifiers, third-party code and/or hardware details. Do not reuse another person's SMBIOS values. Build your own EFI from current upstream OpenCore and kext releases, and review each upstream license before downloading or redistributing it.
+The complete generated EFI, kext/driver binaries, SMBIOS data, raw ACPI dumps, and Windows hardware inventory are intentionally excluded. They contain machine-specific identifiers, third-party code and/or hardware details. A sanitized, **non-bootable** configuration reference is available at [reference/config.sample.plist](./reference/config.sample.plist); its use and limitations are described in [reference/README.md](./reference/README.md). Do not reuse another person's SMBIOS values. Build your own EFI from current upstream OpenCore and kext releases, and review each upstream license before downloading or redistributing it.
 
 The local `build_efi.py` script is not included: it depends on an omitted base EFI and a private SMBIOS file, so it is not a reproducible public build. The documentation and small helper scripts are references; they do not create or validate a complete EFI.
 
