@@ -20,7 +20,24 @@ OpenCore Hackintosh notes for this laptop, dual-booted with Windows 11.
 
 ## Status
 
-The known-good EFI has been reported working for day-to-day use, with the limitations and experimental failures documented in [device-status.md](./docs/device-status.md). These are owner-reported results, not a promise that an arbitrary EFI or later macOS update will work.
+| Feature | Status | Notes |
+|---|---|---|
+| Graphics acceleration | Works | NootedRed 0.9.0 |
+| Wi-Fi (open, hotspot) | Works | AirportRTW 2.3.3 |
+| Wi-Fi WPA2-Enterprise (EAP-TLS) | **Does not work** | EAP authentication fails |
+| Wi-Fi 6 | Untested | |
+| Bluetooth | Works | Phone and earbuds |
+| Speakers, microphone | Works | `alcid=21` |
+| Headphone jack | Untested | |
+| Trackpad | Works | VoodooI2C, polling mode |
+| Keyboard, brightness keys | Mostly works | Some special keys incomplete |
+| RGB keyboard backlight | Works | ClevoCtl |
+| Fan boost | Works | `Fn+1` (firmware) |
+| Android USB tethering | Works | HoRNDIS |
+| Sleep | **Does not work** | Fan keeps running with lid closed |
+| iMessage / FaceTime | **Not reliable** | Sign-in problems |
+
+These are owner-reported results on one laptop. Details: [device-status.md](./docs/device-status.md). Older build and boot-hang notes are in [docs/history](./docs/history/).
 
 ## EFI configuration notes
 
@@ -55,7 +72,6 @@ The known-good EFI has been reported working for day-to-day use, with the limita
 - WPA2-Enterprise EAP-TLS does not authenticate. Wi-Fi 6 and the headphone jack have not been tested.
 - Some keyboard/function-key mappings are incomplete.
 - iMessage registration and FaceTime sign-in are unreliable.
-- Bluetooth was reported working on the known-good EFI, but the experimental `-owlyeb1off` configuration caused the Bluetooth power toggle to turn off. See the status matrix; that experiment is not a supported Bluetooth setup.
 
 ## What is and is not published
 
@@ -63,7 +79,17 @@ The complete generated EFI, kext/driver binaries, SMBIOS data, raw ACPI dumps, a
 
 The local `build_efi.py` script is not included: it depends on an omitted base EFI and a private SMBIOS file, so it is not a reproducible public build. The documentation and small helper scripts are references; they do not create or validate a complete EFI.
 
-No project license is included. Unless a license is added, the original project content is not granted for reuse; third-party components remain under their respective licenses.
+The original content in this repository is under the [MIT License](./LICENSE). Third-party components remain under their own licenses.
+
+## Keyboard backlight (ClevoCtl)
+
+Do this before running `kblight-install.sh`. Back up your EFI first.
+
+1. Fork [ClevoCtl](https://github.com/rccce/ClevoCtl) and run the **ClevoCtl build** workflow under Actions. Download the `ClevoCtl` artifact to get `ClevoCtl.kext`. Its README is in Chinese.
+2. Copy `ClevoCtl.kext` to `EFI/OC/Kexts/` and `SSDT-CLVK.aml` from the same repo to `EFI/OC/ACPI/`.
+3. Add the kext under `Kernel -> Add` and the table under `ACPI -> Add` in `config.plist`.
+4. On this RGB keyboard, if colours do not work, set `KeyboardType` to `rgb` in the kext's `Info.plist`.
+5. Reboot and check with `sysctl debug.clevoctl`.
 
 ## Tools in this repo
 
@@ -78,6 +104,28 @@ The installers need the Xcode Command Line Tools. Run them without `sudo`; they 
 `kblight-install.sh` does not edit or mount an EFI. If ClevoCtl needs RGB mode, back up your EFI and make the required kext change manually after confirming the correct volume.
 
 `efi_map.py` can wrongly report AirportRTW as missing `IOSkywalkFamily`, because it does not count Apple's built-in copy.
+
+## Uninstall
+
+Keyboard Light:
+
+```sh
+launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/local.keyboardlight.plist
+pkill -x KeyboardLight
+rm -rf "/Applications/Keyboard Light.app" ~/Library/LaunchAgents/local.keyboardlight.plist
+sudo rm /Library/PrivilegedHelperTools/kblight /private/etc/sudoers.d/clevo
+```
+
+Menu Stats:
+
+```sh
+launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/local.menustats.plist
+pkill -x MenuStats
+rm -rf "/Applications/Menu Stats.app" ~/Library/LaunchAgents/local.menustats.plist
+sudo rm /Library/PrivilegedHelperTools/menustats-mode /private/etc/sudoers.d/menustats
+```
+
+A "no such process" message from `launchctl` or `pkill` only means the app was not running.
 
 ## Setup cautions
 
