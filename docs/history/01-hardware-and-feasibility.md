@@ -1,6 +1,6 @@
 # Hardware findings and feasibility
 
-This is the pre-build feasibility assessment. For post-build owner-reported results and known failures, see [device-status.md](./device-status.md). Hypotheses below are not claims of current behavior.
+This is the pre-build feasibility assessment. For post-build owner-reported results and known failures, see [device-status.md](../device-status.md). Hypotheses below are not claims of current behavior.
 
 ## Graphics
 
